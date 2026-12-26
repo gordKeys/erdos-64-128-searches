@@ -5,7 +5,7 @@
 | NOTE.md, NOTE.pdf | the write-up (PDF built from NOTE.md by writeup/build_pdf.sh in the project folder) |
 | README.md | overview, how to check, license |
 | WORKING_NOTES.md | working notes from the original project folder (its paths refer to that folder, not this one) |
-| LICENSE, LICENSE-CC-BY-4.0.md, CITATION.cff | MIT for code; CC BY 4.0 for write-up and data; how to cite |
+| LICENSE, LICENSE-CC-BY-4.0.md, CITATION.cff, .zenodo.json | MIT for code; CC BY 4.0 for write-up and data; how to cite; Zenodo record metadata |
 | counts_circulants.csv, counts_bicirculants.csv | number of maximal triangle-free graphs per n (all ruled out) |
 | eg64/cyclic_lifts.c, eg64/vt_cycles.c | #64 searches (cyclic two-orbit lifts; census, one start vertex) |
 | eg64/validate.py, eg64/validate_vt.py | networkx cross-checks on small graphs |
