@@ -1,5 +1,7 @@
 # Structured computer searches for Erdős Problems #64 and #128
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25667931.svg)](https://doi.org/10.5281/zenodo.25667931)
+
 Gordon Laar, December 2026. The write-up is [NOTE.pdf](NOTE.pdf) ([NOTE.md](NOTE.md) is the same text).
 
 Exhaustive searches over families of symmetric graphs found **no counterexample** to either problem. These are finite results; neither problem is resolved.
@@ -44,4 +46,4 @@ Compile any search program with `clang -O3 -o X X.c`.
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff).
+Gordon Laar, *Structured computer searches for Erdős Problems #64 and #128* (2026), Zenodo, https://doi.org/10.5281/zenodo.25667931. The concept DOI always points to the newest version; v1.0 is 10.5281/zenodo.25667932. See also [CITATION.cff](CITATION.cff).
