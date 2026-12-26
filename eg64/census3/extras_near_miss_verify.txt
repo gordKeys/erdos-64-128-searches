@@ -1,0 +1,18 @@
+111388 1344 short_cycle_lengths<=16: [12, 14] C32_witness_ok: True PASS
+111392 1344 short_cycle_lengths<=16: [14] C32_witness_ok: True PASS
+111438 1458 short_cycle_lengths<=16: [12, 14] C32_witness_ok: True PASS
+111439 1458 short_cycle_lengths<=16: [12, 14] C32_witness_ok: True PASS
+111440 1458 short_cycle_lengths<=16: [12, 14] C32_witness_ok: True PASS
+111460 1512 short_cycle_lengths<=16: [12, 14] C32_witness_ok: True PASS
+111533 1728 short_cycle_lengths<=16: [12, 14] C32_witness_ok: True PASS
+111552 1792 short_cycle_lengths<=16: [12] C32_witness_ok: True PASS
+111567 1824 short_cycle_lengths<=16: [12, 14] C32_witness_ok: True PASS
+111598 1944 short_cycle_lengths<=16: [12, 14] C32_witness_ok: True PASS
+111599 1944 short_cycle_lengths<=16: [12, 14] C32_witness_ok: True PASS
+111601 1944 short_cycle_lengths<=16: [12, 14] C32_witness_ok: True PASS
+111605 1950 short_cycle_lengths<=16: [12, 14] C32_witness_ok: True PASS
+111622 2016 short_cycle_lengths<=16: [12, 14] C32_witness_ok: True PASS
+111637 2024 short_cycle_lengths<=16: [11, 14] C32_witness_ok: True PASS
+111639 2024 short_cycle_lengths<=16: [12, 14] C32_witness_ok: True PASS
+111645 2030 short_cycle_lengths<=16: [7, 12, 15] C32_witness_ok: True PASS
+pass 17 fail 0

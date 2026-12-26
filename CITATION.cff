@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these results, code or data, please cite them as below."
+title: "Structured computer searches for Erdős Problems #64 and #128"
+authors:
+  - family-names: Laar
+    given-names: Gordon
+date-released: 2026-12-26
+version: "1.0"
+license: MIT AND CC-BY-4.0
+repository-code: "https://github.com/gordKeys/erdos-64-128-searches"
+keywords:
+  - Erdős problems
+  - Erdős–Gyárfás conjecture
+  - cycles of length a power of two
+  - triangle-free graphs
+  - vertex-transitive graphs
+  - circulant graphs
+  - computer search
