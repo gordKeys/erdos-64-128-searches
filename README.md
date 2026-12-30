@@ -54,4 +54,4 @@ Compile any search program with `clang -O3 -o X X.c`.
 
 ## Citation
 
-Gordon Laar, *Structured computer searches for Erdős Problems #64 and #128* (2026), Zenodo, https://doi.org/10.5281/zenodo.25667931. The concept DOI always points to the newest version; v1.0 is 10.5281/zenodo.25667932. See also [CITATION.cff](CITATION.cff).
+Gordon Laar, *Structured computer searches for Erdős Problems #64 and #128* (2026), Zenodo, https://doi.org/10.5281/zenodo.25667931. The concept DOI always points to the newest version. To cite a specific version: v1.1 (30 Dec 2026) is [10.5281/zenodo.25798554](https://doi.org/10.5281/zenodo.25798554), and v1.0 (26 Dec 2026) is [10.5281/zenodo.25667932](https://doi.org/10.5281/zenodo.25667932). See also [CITATION.cff](CITATION.cff).
