@@ -23,6 +23,11 @@
 | e128/data/circulant_witnesses_*.txt.gz | n=.. d=.. S=[..] ... ruled_out T=[..] |
 | e128/data/circulant_witnesses_n129_140.txt.gz.part_* | one file split for GitHub: `cat ...part_* > circulant_witnesses_n129_140.txt.gz` |
 | e128/data/bicirculant_witnesses_n6_76.txt.gz | m R T S e(W) W_a W_b status (hex bitmasks) |
+| eg64/mitm_cycles.c, eg64/verify_mitm.py | exact meet-in-the-middle test for 4-, 8-, 16-, 32-cycles (one vertex or every vertex); brute-force cross-check |
+| eg64/psl_cayley.c, eg64/psl/run.sh | random cubic Cayley graphs of PSL(2,p), piped into the exact test |
+| eg64/psl/results.txt.gz, generators.txt.gz, summary.txt | per graph: first 2^k-cycle length and the cycle; the connection set and girth; totals per p |
+| eg64/psl/survivors_* | the 17 graphs with no cycle of length ≤ 32: ids, adjacency lists, Lemma 3 analysis with the 64-cycles (eg64/trunc_cycles.c), independent re-check (eg64/verify_psl_survivors.py) |
+| eg64/cages/fetch.sh, decode_cages.py, verify_cages.py, cages_results.txt, raw_SHA256SUMS | House of Graphs record cubic graphs (girth 5–20, not redistributed): download, decode and check, results with cycles, checksums of the files used |
 | SHA256SUMS | checksums of every file |
 
 Check witnesses: `python3 e128/verify_witnesses_np.py <unzipped file>`, `python3 e128/verify_bicirc.py e128/data/bicirculant_witnesses_n6_76.txt.gz`.

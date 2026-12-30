@@ -2,9 +2,9 @@
 
 *Gordon Laar, December 2026.*
 
-**Summary.** We report exhaustive searches over three families of symmetric graphs. None of them contains a counterexample to either problem.
+**Summary.** We report exhaustive searches over three families of symmetric graphs, and tests of high-girth cubic graphs. None of them contains a counterexample to either problem.
 
-- **Erdős #64** (Erdős–Gyárfás): every cubic vertex-transitive graph on at most 1280 vertices contains a cycle of length 2^k for some k ≥ 2. The same holds for 345 further cubic graphs, mostly arc-transitive and mostly on 1286–2048 vertices, that are included in the census data file, and for every cubic graph with a cyclic automorphism with two vertex orbits in the ranges searched. Exactly 100 census graphs avoid lengths 4, 8 and 16, and all of them contain a 32-cycle.
+- **Erdős #64** (Erdős–Gyárfás): every cubic vertex-transitive graph on at most 1280 vertices contains a cycle of length 2^k for some k ≥ 2. The same holds for 345 further cubic graphs, mostly arc-transitive and mostly on 1286–2048 vertices, that are included in the census data file, and for every cubic graph with a cyclic automorphism with two vertex orbits in the ranges searched. Exactly 100 census graphs avoid lengths 4, 8 and 16, and all of them contain a 32-cycle. The smallest known cubic graphs of each girth from 5 to 20 (36 graphs) all contain a cycle of length 8, 16 or 32. Among 15,641 randomly generated cubic Cayley graphs of PSL(2,p), p ≤ 73, 17 avoid every length up to 32, and each of these contains a 64-cycle.
 - **Erdős #128** (Erdős–Rousseau): for every maximal triangle-free circulant on n ≤ 140 vertices (4,754,993 graphs), and every maximal triangle-free bi-circulant on n ≤ 76 vertices (403,386 graphs), there is a set of ⌊n/2⌋ vertices spanning at most n²/50 edges. Every such set is recorded and was re-checked by an independent program.
 
 These are finite, structured results. They do not resolve either problem.
@@ -17,11 +17,10 @@ These are finite, structured results. They do not resolve either problem.
 
 **Known.** The answer is yes when the minimum degree exceeds an absolute constant (Liu–Montgomery). Reported lower bounds on counterexamples, all listed at erdosproblems.com/64:
 
-- a cubic counterexample needs at least 30 vertices (Markström);
-- a cubic bipartite one needs at least 64 (forum, Aug 2026, extending arXiv:2608.02675);
-- general cubic graphs have been searched to 34 vertices (same forum post).
+- every graph on at most 40 vertices, every bipartite graph on at most 66 and every cubic graph on at most 48 satisfies the conjecture (Ducoffe–Dumitru, arXiv:2609.28594, Sep 2026, improving on Markström's bound of 30 for cubic graphs);
+- a cubic bipartite counterexample needs at least 64 vertices (forum, Aug 2026, extending arXiv:2608.02675).
 
-A minimal counterexample has more than 2/3 of its vertices of degree 3. Cubic graphs are therefore the natural place to look.
+A minimal counterexample has more than 2/3 of its vertices of degree 3 (Ducoffe–Dumitru). Cubic graphs are therefore the natural place to look.
 
 ### 1.1 Method
 
@@ -30,6 +29,8 @@ A minimal counterexample has more than 2/3 of its vertices of degree 3. Cubic gr
 *Proof.* Any cycle contains a vertex of some orbit O_i, and a suitable element of Γ maps that vertex to v_i, carrying the cycle to one through v_i. ∎
 
 For each L in {4, 8, 16, …} up to |V(G)|, we run a depth-first search for a simple path of length L−1 from each v_i that returns to v_i. Branches are pruned by breadth-first distance to v_i. The search is exhaustive for L ≤ 16 and uses a step budget for L ≥ 32. A graph is reported only when the first L found is known exactly: no search ran out of budget before finding a cycle.
+
+For §1.4 we also use an exact test for L ≤ 32 that needs no budget. A cycle of length L = 2h through r is exactly a pair of simple paths of length h from r with the same end and disjoint interiors. A cubic graph has at most 3·2^(h−1) such paths (98,304 for h = 16), so all of them can be listed and matched. The same idea with path lengths ⌈t/2⌉ and ⌊t/2⌋ finds every cycle length t through r. This test reproduces every result of §1.3 for the 100 census near misses and the 345 further graphs, and agrees with a brute-force search on 97 test cases, including graphs built to have no 32-cycle.
 
 **Validation.** On all 330 cyclic-lift graphs with m ≤ 14 (at most 28 vertices) and all 52 census graphs of girth at least 5 with at most 40 vertices, the result agrees with an enumeration of all cycles of length at most the relevant bound using networkx `simple_cycles`. That enumeration covers cycles through every vertex, which also checks Lemma 1 in practice. For census graphs it also reproduces the girth recorded in the census.
 
@@ -88,6 +89,35 @@ Lemma 3 turns the search for a counterexample among truncations into a question 
 Among the girth ≥ 5 near misses, census id 78790 (1080 vertices) shows a structure worth noting. Its 5-cycles are 216 pairwise disjoint pentagons covering all vertices. Contracting each pentagon gives a 5-regular graph of girth 7 on 216 vertices. So G is obtained from that graph by replacing each vertex with a pentagon, and its only cycles of length at most 16 are those pentagons.
 
 In general, replacing each vertex of a d-regular graph of large girth g by a d-cycle gives a cubic graph whose only short cycles are the d-cycles. But a cycle through t of the gadgets uses t edges between gadgets and a path of length between 1 and d−1 inside each one, so its length lies between 2t and dt. This flexibility is what makes powers of 2 hard to avoid.
+
+### 1.4 High-girth cubic graphs
+
+A cubic graph of girth g has no cycle shorter than g, so for g ≥ 9 it has no 4- or 8-cycle, and for g ≥ 17 no 16-cycle either. High-girth graphs are therefore the natural place for the first power-of-2 cycle to be long. We tested two sources of them with the exact test of §1.1.
+
+**Record graphs.** House of Graphs lists the smallest known cubic graph of each girth g ≤ 20: the cages for g ≤ 12 (18 graphs for g = 9, 3 for g = 10, 2 listed for g = 18) and the record graphs for 13 ≤ g ≤ 20, with up to 5376 vertices. We decoded all 36, checked that each is cubic and connected with the stated girth, and ran the test from every vertex, since not all are vertex-transitive.
+
+| girth | 5–8 | 9–16 | 17–20 |
+|---|---|---|---|
+| graphs | 4 | 27 | 5 |
+| first 2^k-cycle | 8 | 16 | 32 |
+
+**Theorem 4.** Each of the 36 smallest known cubic graphs of girth 5 to 20 listed by House of Graphs contains a cycle of length 8, 16 or 32.
+
+Each first length follows from the girth together with an explicit cycle, and every cycle was re-checked edge by edge against the graph decoded from the original file by a separate script.
+
+**Cayley graphs of PSL(2,p).** Many known cubic graphs of large girth are Cayley or coset graphs of groups such as PSL(2,p). For every prime 5 ≤ p ≤ 73 we drew random connection sets of two kinds, {a, b, b⁻¹} with a an involution and b of order at least 3, and three distinct involutions {a, b, c}. We kept the 15,641 sets that generate PSL(2,p). The graphs have 60 to 194,472 vertices and girths up to 23; 7,004 have girth at least 9 and 772 have girth at least 17. This is a random sample, not an enumeration, and isomorphic graphs may repeat. Cayley graphs are vertex-transitive, so by Lemma 1 one vertex suffices.
+
+| first 2^k-cycle | 4 | 8 | 16 | 32 | 64 | none |
+|---|---|---|---|---|---|---|
+| graphs | 1,400 | 2,691 | 8,114 | 3,419 | 17 | 0 |
+
+All 772 graphs of girth at least 17 contain a 32-cycle. The 17 graphs that first fail at 64, on 14,880 to 194,472 vertices, are the deepest near misses we found. All have girth 3: in each, b has order 3, so the graph is the truncation T(H) of a cubic graph H on a third as many vertices, and H is vertex-transitive. By Lemma 3, T(H) has no cycle of length 4, 8, 16 or 32 exactly when H has no cycle of length 3, 4, 6–8 or 11–16. Here H has girth 17 to 20 in 15 cases. In the other two it has girth 10 and no cycle of length 11–17. Each H has cycles of length between 22 and 32, which by Lemma 3 give a 64-cycle in T(H). We built each 64-cycle explicitly and checked it edge by edge.
+
+A separate networkx script re-checked the 17 graphs. It confirmed the triangle structure and that H is simple and cubic, and it enumerated every cycle of H through one vertex of length at most 16 within the radius-8 ball around that vertex, which contains every such cycle. It also verified the 64-cycles. All 17 pass.
+
+**Theorem 5.** In this sample every graph contains a cycle of length 4, 8, 16, 32 or 64. The 17 graphs with no cycle of length up to 32 are truncations of cubic graphs of girth at least 10, and each contains a 64-cycle.
+
+The pattern matches §1.3. The girth-3 graphs get furthest because Lemma 3 lets a truncation skip whole ranges of cycle lengths, but in every case we found, H has some cycle length outside the gaps (5, 9–10, 17–21, 33–42, …).
 
 ---
 
@@ -182,6 +212,8 @@ All code, input lists and witnesses are in the accompanying repository; `MANIFES
 |---|---|
 | #64 cyclic lifts | under a minute |
 | #64 census check (after a 2.4 GB download) | about 20 s |
+| #64 record graphs (5.4 MB download), all vertices | under a second |
+| #64 PSL(2,p) sample, p ≤ 73 | about 30 s |
 | #128 circulants, n ≤ 128 | about 15 min |
 | #128 circulants, 129 ≤ n ≤ 140 | about 30 min |
 | #128 bi-circulants | about 50 min |
@@ -197,7 +229,9 @@ The search programs, validation scripts and this draft were written with Claude 
 
 ## References
 
-- Erdős Problems #64 and #128, T. F. Bloom, https://www.erdosproblems.com/64 and https://www.erdosproblems.com/128, with forum threads (accessed 25 Dec 2026). The prior results cited above are as listed there.
+- Erdős Problems #64 and #128, T. F. Bloom, https://www.erdosproblems.com/64 and https://www.erdosproblems.com/128, with forum threads (accessed 25–30 Dec 2026). The prior results cited above are as listed there.
 - P. Potočnik, P. Spiga, G. Verret, *Cubic vertex-transitive graphs on up to 1280 vertices*, J. Symbolic Comput. 50 (2013) 465–477; data: Zenodo record 6576526.
 - R. Liu, R. Montgomery ([LiMo20]), as cited at erdosproblems.com/64.
+- G. Ducoffe, B. Dumitru, *Towards a more structured search for Erdős–Gyárfás counter-examples*, arXiv:2609.28594 (2026).
+- House of Graphs, *Cages*, https://houseofgraphs.org/meta-directory/cages (record cubic graphs of girth 5–20, accessed 30 Dec 2026).
 - A. Razborov, as cited at erdosproblems.com/128 ([Ra22]).

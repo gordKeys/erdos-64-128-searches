@@ -14,6 +14,7 @@ Exhaustive searches over families of symmetric graphs found **no counterexample*
 - **Beyond the census:** so do 345 further cubic graphs, mostly arc-transitive, on up to 2048 vertices, which are included in the census data file.
 - **Cyclic lifts:** so does every cubic I-graph (m ≤ 570) and cyclic Haar graph (m ≤ 380): 16.8 million graphs in all.
 - **Near misses:** 100 census graphs avoid lengths 4, 8 and 16 but contain a 32-cycle. The girth-3 ones are explained by a short lemma on truncations (NOTE, Lemma 3).
+- **High-girth graphs (v1.1):** all 36 smallest known cubic graphs of girth 5 to 20 (from House of Graphs, up to 5376 vertices) contain a cycle of length 8, 16 or 32. Among 15,641 random cubic Cayley graphs of PSL(2,p), p ≤ 73 (up to 194,472 vertices), 17 avoid every length up to 32. All 17 are truncations of cubic graphs of girth 10 to 20, and each contains a 64-cycle, checked edge by edge.
 
 ## Erdős Problem #128 (Erdős–Rousseau, $250)
 
@@ -33,6 +34,13 @@ Re-check the #128 witnesses (Python 3 with numpy):
 python3 e128/verify_bicirc.py e128/data/bicirculant_witnesses_n6_76.txt.gz
 gunzip -k e128/data/circulant_witnesses_n5_100.txt.gz && python3 e128/verify_witnesses_np.py e128/data/circulant_witnesses_n5_100.txt
 cat e128/data/circulant_witnesses_n129_140.txt.gz.part_* > circulant_witnesses_n129_140.txt.gz   # rejoin the split file
+```
+
+Re-check the high-girth results (#64, v1.1; Python 3 with networkx):
+
+```
+cd eg64 && python3 verify_psl_survivors.py                                  # the 17 PSL(2,p) graphs that first fail at 64
+cd eg64/cages && sh fetch.sh && python3 decode_cages.py > cages_graphs.txt && python3 verify_cages.py   # record graphs
 ```
 
 Compile any search program with `clang -O3 -o X X.c`.

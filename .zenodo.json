@@ -2,9 +2,11 @@
   "title": "Structured computer searches for Erdős Problems #64 and #128",
   "upload_type": "software",
   "creators": [
-    { "name": "Laar, Gordon" }
+    {
+      "name": "Laar, Gordon"
+    }
   ],
-  "description": "<p>Exhaustive computer searches over families of symmetric graphs, with code, graph lists, independently verified witnesses and a short write-up (NOTE.pdf). No counterexample was found to either problem in the families searched. Neither problem is resolved.</p><p><strong>Erdős Problem #64</strong> (Erdős–Gyárfás): every cubic vertex-transitive graph on at most 1280 vertices (all 111,360 graphs of the Potočnik–Spiga–Verret census) contains a cycle of length 4, 8, 16 or 32. So do 345 further cubic graphs on up to 2048 vertices included in the census data file, and all cubic I-graphs (m ≤ 570) and cyclic Haar graphs (m ≤ 380).</p><p><strong>Erdős Problem #128</strong> (Erdős–Rousseau): every maximal triangle-free circulant with n ≤ 140 vertices (4,754,993 graphs) and every maximal triangle-free bi-circulant with n ≤ 76 vertices (403,386 graphs) has a set of ⌊n/2⌋ vertices spanning at most n²/50 edges; every such set is included and was re-checked by an independent program.</p><p>Code is MIT-licensed; the write-up and data are CC BY 4.0 (see the LICENSE files).</p>",
+  "description": "<p>Exhaustive computer searches over families of symmetric graphs, with code, graph lists, independently verified witnesses and a short write-up (NOTE.pdf). No counterexample was found to either problem in the families searched. Neither problem is resolved.</p><p><strong>Erdős Problem #64</strong> (Erdős–Gyárfás): every cubic vertex-transitive graph on at most 1280 vertices (all 111,360 graphs of the Potočnik–Spiga–Verret census) contains a cycle of length 4, 8, 16 or 32. So do 345 further cubic graphs on up to 2048 vertices included in the census data file, and all cubic I-graphs (m ≤ 570) and cyclic Haar graphs (m ≤ 380). Version 1.1 adds high-girth graphs: all 36 smallest known cubic graphs of girth 5 to 20 contain a cycle of length 8, 16 or 32, and among 15,641 random cubic Cayley graphs of PSL(2,p), p ≤ 73, the 17 with no cycle of length up to 32 each contain a 64-cycle.</p><p><strong>Erdős Problem #128</strong> (Erdős–Rousseau): every maximal triangle-free circulant with n ≤ 140 vertices (4,754,993 graphs) and every maximal triangle-free bi-circulant with n ≤ 76 vertices (403,386 graphs) has a set of ⌊n/2⌋ vertices spanning at most n²/50 edges; every such set is included and was re-checked by an independent program.</p><p>Code is MIT-licensed; the write-up and data are CC BY 4.0 (see the LICENSE files).</p>",
   "license": "cc-by-4.0",
   "keywords": [
     "Erdős problems",
@@ -16,8 +18,30 @@
     "computer search"
   ],
   "related_identifiers": [
-    { "identifier": "https://www.erdosproblems.com/64", "relation": "isSupplementTo", "scheme": "url" },
-    { "identifier": "https://www.erdosproblems.com/128", "relation": "isSupplementTo", "scheme": "url" },
-    { "identifier": "10.5281/zenodo.6576526", "relation": "references", "scheme": "doi" }
+    {
+      "identifier": "https://www.erdosproblems.com/64",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://www.erdosproblems.com/128",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.6576526",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://houseofgraphs.org/meta-directory/cages",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:2609.28594",
+      "relation": "references",
+      "scheme": "arxiv"
+    }
   ]
 }

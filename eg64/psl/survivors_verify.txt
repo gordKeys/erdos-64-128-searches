@@ -1,0 +1,18 @@
+p31_A_984 n=14880 |H|=4960 structure=ok H_cycle_lengths_le16=none no_4_8_16_32=ok C64=ok
+p37_A_450 n=25308 |H|=8436 structure=ok H_cycle_lengths_le16=none no_4_8_16_32=ok C64=ok
+p37_A_566 n=25308 |H|=8436 structure=ok H_cycle_lengths_le16=none no_4_8_16_32=ok C64=ok
+p41_A_154 n=34440 |H|=11480 structure=ok H_cycle_lengths_le16=none no_4_8_16_32=ok C64=ok
+p41_A_266 n=34440 |H|=11480 structure=ok H_cycle_lengths_le16=none no_4_8_16_32=ok C64=ok
+p41_A_298 n=34440 |H|=11480 structure=ok H_cycle_lengths_le16=[10] no_4_8_16_32=ok C64=ok
+p43_A_564 n=39732 |H|=13244 structure=ok H_cycle_lengths_le16=none no_4_8_16_32=ok C64=ok
+p43_A_568 n=39732 |H|=13244 structure=ok H_cycle_lengths_le16=none no_4_8_16_32=ok C64=ok
+p47_A_328 n=51888 |H|=17296 structure=ok H_cycle_lengths_le16=none no_4_8_16_32=ok C64=ok
+p53_A_172 n=74412 |H|=24804 structure=ok H_cycle_lengths_le16=none no_4_8_16_32=ok C64=ok
+p53_A_244 n=74412 |H|=24804 structure=ok H_cycle_lengths_le16=none no_4_8_16_32=ok C64=ok
+p59_A_110 n=102660 |H|=34220 structure=ok H_cycle_lengths_le16=[10] no_4_8_16_32=ok C64=ok
+p61_A_256 n=113460 |H|=37820 structure=ok H_cycle_lengths_le16=none no_4_8_16_32=ok C64=ok
+p67_A_110 n=150348 |H|=50116 structure=ok H_cycle_lengths_le16=none no_4_8_16_32=ok C64=ok
+p73_A_124 n=194472 |H|=64824 structure=ok H_cycle_lengths_le16=none no_4_8_16_32=ok C64=ok
+p73_A_136 n=194472 |H|=64824 structure=ok H_cycle_lengths_le16=none no_4_8_16_32=ok C64=ok
+p73_A_198 n=194472 |H|=64824 structure=ok H_cycle_lengths_le16=none no_4_8_16_32=ok C64=ok
+ALL OK
