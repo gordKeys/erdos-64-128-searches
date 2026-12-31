@@ -4,8 +4,8 @@ title: "Structured computer searches for Erdős Problems #64 and #128"
 authors:
   - family-names: Laar
     given-names: Gordon
-date-released: 2026-12-30
-version: "1.1"
+date-released: 2026-12-31
+version: "1.2"
 doi: 10.5281/zenodo.25667931
 license:
   - MIT

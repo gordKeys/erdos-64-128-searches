@@ -28,6 +28,10 @@
 | eg64/psl/results.txt.gz, generators.txt.gz, summary.txt | per graph: first 2^k-cycle length and the cycle; the connection set and girth; totals per p |
 | eg64/psl/survivors_* | the 17 graphs with no cycle of length ≤ 32: ids, adjacency lists, Lemma 3 analysis with the 64-cycles (eg64/trunc_cycles.c), independent re-check (eg64/verify_psl_survivors.py) |
 | eg64/cages/fetch.sh, decode_cages.py, verify_cages.py, cages_results.txt, raw_SHA256SUMS | House of Graphs record cubic graphs (girth 5–20, not redistributed): download, decode and check, results with cycles, checksums of the files used |
+| eg64/psl23.c, eg64/h23/run.sh | v1.2: H built directly from PSL(2,p), one generating pair (a, b) with a² = b³ = 1 per value of ±tr(ab), every prime p ≤ 400 |
+| eg64/h23/h_p*.txt, eg64/h23/summary.txt | per class: H's order and girth, its cycle lengths ≤ 32, the first power of 2 in T(H), a certifying cycle of H (coset representatives), generators; totals (eg64/analyze_h23.py) |
+| eg64/verify_psl23.py, eg64/h23/verify_all.txt | independent re-check of all 6,688 generating classes, and its output |
+| eg64/verify_psl23_classes.py | agreement with the v1.1 random sample (782 graphs with b of order 3) |
 | SHA256SUMS | checksums of every file |
 
 Check witnesses: `python3 e128/verify_witnesses_np.py <unzipped file>`, `python3 e128/verify_bicirc.py e128/data/bicirculant_witnesses_n6_76.txt.gz`.

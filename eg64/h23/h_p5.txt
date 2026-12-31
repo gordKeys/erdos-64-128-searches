@@ -1,0 +1,3 @@
+p=5 lam=0 not_generating cosets=2
+p=5 lam=1 not_generating cosets=4
+p=5 lam=2 H_vertices=20 girth_H=5 lens_le32=5,8,9,10,11,12,13,14,15,16,17,18,20, first_in_TH=16 via_t=8 cycle_reps=0.1.4.4,1.2.4.4,1.3.0.1,1.2.0.1,0.1.4.0,0.1.4.1,0.1.4.2,0.1.4.3 gens=a[0 1;4 0],b[0 1;4 4]

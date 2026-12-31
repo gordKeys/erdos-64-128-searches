@@ -4,7 +4,7 @@
 
 **Summary.** We report exhaustive searches over three families of symmetric graphs, and tests of high-girth cubic graphs. None of them contains a counterexample to either problem.
 
-- **Erdős #64** (Erdős–Gyárfás): every cubic vertex-transitive graph on at most 1280 vertices contains a cycle of length 2^k for some k ≥ 2. The same holds for 345 further cubic graphs, mostly arc-transitive and mostly on 1286–2048 vertices, that are included in the census data file, and for every cubic graph with a cyclic automorphism with two vertex orbits in the ranges searched. Exactly 100 census graphs avoid lengths 4, 8 and 16, and all of them contain a 32-cycle. The smallest known cubic graphs of each girth from 5 to 20 (36 graphs) all contain a cycle of length 8, 16 or 32. Among 15,641 randomly generated cubic Cayley graphs of PSL(2,p), p ≤ 73, 17 avoid every length up to 32, and each of these contains a 64-cycle.
+- **Erdős #64** (Erdős–Gyárfás): every cubic vertex-transitive graph on at most 1280 vertices contains a cycle of length 2^k for some k ≥ 2. The same holds for 345 further cubic graphs, mostly arc-transitive and mostly on 1286–2048 vertices, that are included in the census data file, and for every cubic graph with a cyclic automorphism with two vertex orbits in the ranges searched. Exactly 100 census graphs avoid lengths 4, 8 and 16, and all of them contain a 32-cycle. The smallest known cubic graphs of each girth from 5 to 20 (36 graphs) all contain a cycle of length 8, 16 or 32. Among 15,641 randomly generated cubic Cayley graphs of PSL(2,p), p ≤ 73, 17 avoid every length up to 32, and each of these contains a 64-cycle. Taking one Cayley graph Cay(PSL(2,p), {a, b, b⁻¹}) with a² = b³ = 1 for each value of ±tr(ab), for every prime p ≤ 400 (6,688 graphs on up to 31 million vertices), every graph contains a cycle of length 16, 32, 64 or 128. Exactly one, on 27,219,780 vertices, has no cycle of length 4, 8, 16, 32 or 64.
 - **Erdős #128** (Erdős–Rousseau): for every maximal triangle-free circulant on n ≤ 140 vertices (4,754,993 graphs), and every maximal triangle-free bi-circulant on n ≤ 76 vertices (403,386 graphs), there is a set of ⌊n/2⌋ vertices spanning at most n²/50 edges. Every such set is recorded and was re-checked by an independent program.
 
 These are finite, structured results. They do not resolve either problem.
@@ -119,6 +119,35 @@ A separate networkx script re-checked the 17 graphs. It confirmed the triangle s
 
 The pattern matches §1.3. The girth-3 graphs get furthest because Lemma 3 lets a truncation skip whole ranges of cycle lengths, but in every case we found, H has some cycle length outside the gaps (5, 9–10, 17–21, 33–42, …).
 
+### 1.5 Truncations from PSL(2,p): one graph per generating pair
+
+The graphs of §1.4 that got furthest were Cayley graphs G = Cay(Γ, {a, b, b⁻¹}) with a² = b³ = 1, Γ = PSL(2,p). Such a G is the truncation T(H) of the cubic graph H whose vertices are the cosets g⟨b⟩, with g⟨b⟩ adjacent to g bⁱ a ⟨b⟩ for i = 0, 1, 2. Γ permutes the cosets transitively, so H is vertex-transitive, and Lemma 3 reduces G to H, which has a third as many vertices.
+
+**Which graphs.** In PSL(2,p) a generating pair (a, b) with a² = b³ = 1 is determined up to an automorphism of the group by ±tr(ab) (a classical fact; see Macbeath 1969). So for each prime p we took a = [0 1; −1 0] and, for each λ ∈ {0, …, (p−1)/2}, one b of trace 1 with tr(ab) = λ, and kept the pairs that generate PSL(2,p). This covers all such Cayley graphs up to isomorphism, assuming that classification. Independently of it, the results agree with the random sample of §1.4: each of its 782 graphs with b of order 3 has exactly the first power-of-2 cycle that its class predicts.
+
+**Method.** For each H, the exact test of §1.1 finds every cycle length t ≤ 32 through one vertex. By Lemma 3 this gives the first power of 2 with a cycle in T(H), if that power is at most 64. Otherwise a depth-first search looks for a cycle of H with length t in 43..64, which gives a 128-cycle in T(H).
+
+We ran every prime 5 ≤ p ≤ 400: 6,979 classes, of which 6,688 generate PSL(2,p). H has up to 10,428,396 vertices and girth up to 32.
+
+| first 2^k-cycle in T(H) | 16 | 32 | 64 | 128 | none found |
+|---|---|---|---|---|---|
+| graphs | 140 | 1,267 | 5,280 | 1 | 0 |
+
+**The graph that reaches 128.** For p = 379 and λ = 116, H has 9,073,260 vertices and girth 21, and 21 is its only cycle length up to 32. By Lemma 3, T(H), on 27,219,780 vertices, has no cycle of length 4, 8, 16, 32 or 64. H has a 43-cycle, so T(H) has a 128-cycle.
+
+Here ab has order 21, so H is the skeleton of a regular map whose faces are 21-gons. The other short cycles come from neighbouring faces. A chain of m faces, each sharing an edge with the next and otherwise disjoint, is bounded by a cycle of length m(k − 2) + 2, where k is the face length. For k = 21 this gives 21, 40 and 59. The first two lie in gaps of Lemma 3 (17–21 and 33–42), but 59 lies in 43–64, so such a 59-cycle would by itself give a 128-cycle. (The certificate we checked is a 43-cycle.) These lengths form an arithmetic progression with difference k − 2. The excluded intervals [2ʲ/3, 2ʲ/2] grow, so such a progression must eventually land in one. This suggests that this mechanism alone cannot produce a counterexample.
+
+**Girth 10.** 53 further classes reach 64 even though H has girth 10: every H among them has cycles of length 10 and 18 and none of length 11–16. In 27 of them ab has order 10, giving 10-gon faces and length 18 = 2 · 10 − 2 from two neighbouring faces. In the other 26 the 10-cycles come from a different relation, which we have not identified.
+
+**Independent check.** A separate Python program shares no code with the search. It rebuilds the cosets of H from the printed generators and checks every one of the 6,688 classes:
+
+- a² = 1 and b³ = 1 in PSL(2,p), and the printed cycle of H, given as coset representatives, is a cycle of the stated length t with 2t ≤ K ≤ 3t, where K is the reported first power of 2;
+- H has no cycle through the identity coset of a length that would give a smaller power of 2 by Lemma 3.
+
+The second check uses networkx inside the radius-8 ball for lengths up to 16. For the graph that reaches 128 it also needs lengths 17–32, which it finds by matching simple paths of length up to 16 in the radius-16 ball. That path-matching code reproduces the search's full list of cycle lengths 3–32 on 15 test classes. All 6,688 classes pass.
+
+**Theorem 6.** For every prime p ≤ 400, every Cayley graph Cay(PSL(2,p), {a, b, b⁻¹}) with a² = b³ = 1 among the 6,688 classes above contains a cycle of length 16, 32, 64 or 128. Exactly one, for p = 379 and ±tr(ab) = 116, has no cycle of length at most 64 that is a power of 2.
+
 ---
 
 ## 2. Erdős Problem #128
@@ -214,6 +243,8 @@ All code, input lists and witnesses are in the accompanying repository; `MANIFES
 | #64 census check (after a 2.4 GB download) | about 20 s |
 | #64 record graphs (5.4 MB download), all vertices | under a second |
 | #64 PSL(2,p) sample, p ≤ 73 | about 30 s |
+| #64 PSL(2,p) truncations, one per class, p ≤ 400 | about 33 min |
+| independent check of those 6,688 classes | about 20 s |
 | #128 circulants, n ≤ 128 | about 15 min |
 | #128 circulants, 129 ≤ n ≤ 140 | about 30 min |
 | #128 bi-circulants | about 50 min |
@@ -229,9 +260,10 @@ The search programs, validation scripts and this draft were written with Claude 
 
 ## References
 
-- Erdős Problems #64 and #128, T. F. Bloom, https://www.erdosproblems.com/64 and https://www.erdosproblems.com/128, with forum threads (accessed 25–30 Dec 2026). The prior results cited above are as listed there.
+- Erdős Problems #64 and #128, T. F. Bloom, https://www.erdosproblems.com/64 and https://www.erdosproblems.com/128, with forum threads (accessed 25–31 Dec 2026). The prior results cited above are as listed there.
 - P. Potočnik, P. Spiga, G. Verret, *Cubic vertex-transitive graphs on up to 1280 vertices*, J. Symbolic Comput. 50 (2013) 465–477; data: Zenodo record 6576526.
 - R. Liu, R. Montgomery ([LiMo20]), as cited at erdosproblems.com/64.
 - G. Ducoffe, B. Dumitru, *Towards a more structured search for Erdős–Gyárfás counter-examples*, arXiv:2609.28594 (2026).
+- A. M. Macbeath, *Generators of the linear fractional groups*, in Number Theory (Proc. Sympos. Pure Math. XII), Amer. Math. Soc., 1969, 14–32.
 - House of Graphs, *Cages*, https://houseofgraphs.org/meta-directory/cages (record cubic graphs of girth 5–20, accessed 30 Dec 2026).
 - A. Razborov, as cited at erdosproblems.com/128 ([Ra22]).

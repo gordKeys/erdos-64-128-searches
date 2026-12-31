@@ -1,0 +1,1 @@
+checked 6688 classes, by first power of 2 in T(H): {16: 140, 32: 1267, 64: 5280, 128: 1}; problems: 0

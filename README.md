@@ -15,6 +15,7 @@ Exhaustive searches over families of symmetric graphs found **no counterexample*
 - **Cyclic lifts:** so does every cubic I-graph (m ≤ 570) and cyclic Haar graph (m ≤ 380): 16.8 million graphs in all.
 - **Near misses:** 100 census graphs avoid lengths 4, 8 and 16 but contain a 32-cycle. The girth-3 ones are explained by a short lemma on truncations (NOTE, Lemma 3).
 - **High-girth graphs (v1.1):** all 36 smallest known cubic graphs of girth 5 to 20 (from House of Graphs, up to 5376 vertices) contain a cycle of length 8, 16 or 32. Among 15,641 random cubic Cayley graphs of PSL(2,p), p ≤ 73 (up to 194,472 vertices), 17 avoid every length up to 32. All 17 are truncations of cubic graphs of girth 10 to 20, and each contains a 64-cycle, checked edge by edge.
+- **One graph per generating pair (v1.2):** taking one Cayley graph Cay(PSL(2,p), {a, b, b⁻¹}) with a² = b³ = 1 for each value of ±tr(ab), for every prime p ≤ 400 (6,688 graphs, up to 31 million vertices), every graph has a cycle of length 16, 32, 64 or 128. Exactly one (p = 379, on 27,219,780 vertices) has none of length 4, 8, 16, 32 or 64. It is the truncation of a map with 21-gon faces, and it has a 128-cycle.
 
 ## Erdős Problem #128 (Erdős–Rousseau, $250)
 
@@ -40,6 +41,7 @@ Re-check the high-girth results (#64, v1.1; Python 3 with networkx):
 
 ```
 cd eg64 && python3 verify_psl_survivors.py                                  # the 17 PSL(2,p) graphs that first fail at 64
+cd eg64 && python3 verify_psl23.py && python3 verify_psl23_classes.py       # v1.2: all 6,688 classes; agreement with the v1.1 sample
 cd eg64/cages && sh fetch.sh && python3 decode_cages.py > cages_graphs.txt && python3 verify_cages.py   # record graphs
 ```
 
